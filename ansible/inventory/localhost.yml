@@ -4,6 +4,9 @@ all:
     ansible_python_interpreter: /usr/bin/python3
     ansible_connection: local
     ansible_user: "{{ lookup('env','USER')}}"
+    # asdf: el playbook agrega los plugins, pero no instala versiones.
+    # Cada persona instala las versiones que necesita (ver README).
+    workstation_asdf_install_versions: false
 
   hosts:
     localhost:
