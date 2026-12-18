@@ -18,6 +18,7 @@ Vagrant.configure("2") do |config|
       ansible_user: "vagrant",
       ansible_python_interpreter: "/usr/bin/python3",
       workstation_github_api_token: ENV["GITHUB_API_TOKEN"] || "",
+      workstation_asdf_install_versions: false,
     }
   end
 
@@ -31,6 +32,7 @@ Vagrant.configure("2") do |config|
       ansible_user: "vagrant",
       ansible_python_interpreter: "/usr/bin/python3",
       workstation_github_api_token: ENV["GITHUB_API_TOKEN"] || "",
+      workstation_asdf_install_versions: false,
     }
   end
 end
