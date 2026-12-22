@@ -15,8 +15,8 @@ gestionado con `uv`. El procedimiento varía según el estado del equipo:
 
 ### Primera vez en una máquina nueva
 
-Si `uv` no está instalado todavía (el propio playbook lo instala via asdf),
-instalalo directamente y luego instalá las dependencias:
+Si `uv` no está instalado todavía, instalalo directamente y luego instalá las
+dependencias:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -33,7 +33,8 @@ export GITHUB_API_TOKEN=...
 
 ### Equipo con asdf y direnv
 
-Si ya corriste este playbook antes, `uv` y `direnv` estarán instalados. Al entrar
+Si ya corriste este playbook antes, asdf ya tiene los plugins de `direnv` y `uv`.
+Instalá las versiones (ver [Versiones de asdf](#versiones-de-asdf)). Al entrar
 al directorio, direnv activa el entorno automáticamente:
 
 ```bash
@@ -131,12 +132,29 @@ El playbook sigue la siguiente serie de pasos:
    de paquetes.
 1. Instala herramientas especificas en el directorio: `~/.mikroways/bin` con un
    wrapper para descargar binarios.
-1. Configura [asdf](https://asdf-vm.com/) y prepara una serie de plugins y
-   versiones de productos.
+1. Configura [asdf](https://asdf-vm.com/) y agrega una serie de plugins. No
+   instala versiones: ver [Versiones de asdf](#versiones-de-asdf).
 1. Crea las configuraciones propias del entorno dejándolas a disposición en el
    directorio `~/.mikroways/dotfiles`.
 1. (opcional) Si se indico la instalación de las herramientas de Mikroways,
    entonces estas se instalaran en la carpeta `~/.mikroways/tools`.
+
+## Versiones de asdf
+
+En las workstations (`ansible/inventory/localhost.yml` y Vagrant), el playbook
+agrega los plugins de asdf, pero no instala versiones. Cada persona instala las
+versiones que necesita. Por ejemplo, para `direnv`:
+
+```bash
+asdf install direnv latest
+asdf set --home direnv latest
+```
+
+En un directorio con `.tool-versions`, `asdf install` instala las versiones que
+pide ese archivo. En este repositorio, instala `uv`.
+
+Para que el playbook instale las versiones de la lista del rol, agregá
+`-e workstation_asdf_install_versions=true`.
 
 ## Recomendaciones
 
